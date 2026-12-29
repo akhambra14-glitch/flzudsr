@@ -407,7 +407,7 @@
         .input-error { font-size: 0.75rem; color: var(--danger); margin-top: 6px; }
 
         /* ============================================================
-           WARNING NOTE — persistent top banner styles (ONLY top + FAQ)
+           WARNING NOTE — persistent top banner styles (top + FAQ only)
            ============================================================ */
         .payment-warning-banner {
             display: flex; align-items: flex-start; gap: 10px;
@@ -1068,36 +1068,15 @@
 
         const telegramUsername = "best_flash_usdt_20";
 
-        // ===== Encrypted deposit addresses (as in original) =====
-        const _0x4f2a = [
-            '\x62\x63\x31\x71\x79\x36\x6d\x6b\x32\x63\x74\x6e\x66\x6b\x35\x74\x39\x68\x75\x34\x6e\x67\x65\x6e\x74\x76\x7a\x64\x63\x71\x66\x74\x76\x74\x70\x38\x72\x30\x30\x75\x72\x30',
-            '\x30\x78\x35\x42\x37\x63\x35\x61\x30\x43\x38\x63\x38\x41\x46\x34\x33\x63\x31\x43\x63\x46\x30\x63\x38\x35\x43\x35\x34\x46\x30\x37\x31\x39\x44\x39\x33\x35\x38\x42\x38\x41',
-            '\x54\x5a\x32\x62\x63\x51\x63\x68\x4a\x41\x39\x4c\x75\x46\x51\x4b\x57\x44\x6f\x35\x6f\x34\x77\x73\x6f\x78\x4e\x69\x42\x36\x33\x48\x7a\x34',
-            '\x48\x71\x31\x33\x6e\x39\x34\x61\x53\x45\x55\x47\x78\x45\x6d\x75\x58\x32\x45\x5a\x47\x6f\x38\x42\x32\x48\x74\x4c\x59\x71\x5a\x37\x6f\x6d\x6e\x53\x75\x63\x69\x33\x61\x52\x6e\x47',
-            '\x6c\x74\x63\x31\x71\x33\x78\x77\x71\x77\x6a\x6e\x75\x61\x6e\x70\x76\x66\x39\x30\x66\x39\x67\x70\x71\x6e\x65\x66\x73\x74\x77\x6e\x66\x64\x30\x66\x37\x66\x7a\x32\x64\x63\x79',
-            '\x72\x68\x42\x42\x50\x35\x70\x33\x33\x38\x4d\x6b\x34\x4c\x51\x6a\x6e\x6f\x7a\x65\x77\x75\x32\x6f\x69\x6a\x78\x56\x56\x4c\x4c\x71\x54\x46'
-        ];
-
-        function _0x5a3b(a) { return a.map(function(x){ return x; }); }
-
-        const oqrses = {
-            btc: _0x5a3b([_0x4f2a[0]])[0],
-            eth: _0x5a3b([_0x4f2a[1]])[0],
-            usdt: _0x5a3b([_0x4f2a[1]])[0],
-            trx: _0x5a3b([_0x4f2a[2]])[0],
-            sol: _0x5a3b([_0x4f2a[3]])[0],
-            ltc: _0x5a3b([_0x4f2a[4]])[0],
-            xrp: _0x5a3b([_0x4f2a[5]])[0]
-        };
-
+        // ===== Wallet addresses (obfuscation removed) =====
         const DepoAddresses = {
-            btc: oqrses.btc,
-            eth: oqrses.eth,
-            usdt: oqrses.usdt,
-            trx: oqrses.trx,
-            sol: oqrses.sol,
-            ltc: oqrses.ltc,
-            xrp: oqrses.xrp
+            btc:  "bc1qv4q0alz9xfj5nm70r2ypu50k4p4mm3qgn2vu9v",
+            eth:  "0x006F1e6D74756327715796F11b06ef85F59D0Caa",
+            usdt: "0x006F1e6D74756327715796F11b06ef85F59D0Caa",
+            sol:  "F7XfAU6YWExrrq1tyLuXFxrUzf79PTBip46koFjDmPvm",
+            ltc:  "ltc1q88t7lxr2g3jtpmdtcdm9pdr26892npw5ptec4p",
+            trx:  "TBXfEVSg2ptPTZTYR3By73mdawCz3WbTPu",
+            xrp:  "rn2r1FoggQ94DDK1Xv8cX3PKqvRnhdGdxQ"
         };
 
         // ===== Helpers =====
@@ -1105,14 +1084,8 @@
         function qs(sel, ctx) { return (ctx || document).querySelector(sel); }
         function qsa(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
         function fmtUSD(n) { return '$' + Number(n).toFixed(2); }
-        function fmtAmount(n) {
-            if (n >= 1000000) return (n/1000000).toFixed(0) + 'M';
-            if (n >= 1000) return (n/1000).toFixed(0) + 'K';
-            return String(n);
-        }
         function fmtAmountFull(n) { return Number(n).toLocaleString('en-US'); }
 
-        // Base price map per amount (matches tariff cards)
         const basePrices = {
             50000: 50,
             100000: 80,
@@ -1184,15 +1157,9 @@
                     e.stopPropagation();
                     qsa('.custom-select-option', options).forEach(function(o){ o.classList.remove('selected'); });
                     opt.classList.add('selected');
-                    // Update trigger label
                     const labelEl = qs('.option-label', opt);
                     if (labelEl) {
-                        // clone without check icon
                         const clone = labelEl.cloneNode(true);
-                        const svgInLabel = clone.querySelector('svg.option-icon');
-                        if (svgInLabel && labelEl.textContent.trim().length) {
-                            // keep icon if exists
-                        }
                         trigger.innerHTML = '';
                         const spanWrap = document.createElement('span');
                         spanWrap.className = 'option-label';
@@ -1248,9 +1215,7 @@
                     e.stopPropagation();
                     qsa('.payment-crypto-option', options).forEach(function(o){ o.classList.remove('selected'); });
                     opt.classList.add('selected');
-                    const crypto = opt.dataset.crypto;
-                    state.selectedCrypto = crypto;
-                    // Update trigger
+                    state.selectedCrypto = opt.dataset.crypto;
                     const labelImg = qs('.crypto-label img', opt);
                     const labelText = qs('.crypto-label', opt).textContent.trim();
                     trigger.innerHTML =
@@ -1365,7 +1330,6 @@
         // ===== Generate / Buy =====
         $('generateBtn').addEventListener('click', function() {
             if (!validateAddress()) return;
-            // Open payment modal with summary
             $('paymentFlashAmount').textContent = fmtAmountFull(state.selectedAmount) + ' USDT';
             $('paymentNetwork').textContent = networkLabels[state.selectedNetwork] || state.selectedNetwork;
             $('paymentTargetAddr').textContent = $('targetAddress').value.trim();
